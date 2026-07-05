@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+smarterp.db
+instance/
+.env
+.vscode/

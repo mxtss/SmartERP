@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Receipt Voucher</h2>
+
+<form method="POST">
+
+<input class="form-control mb-2"
+name="customer"
+placeholder="Received From">
+
+<input class="form-control mb-2"
+name="purpose"
+placeholder="Purpose">
+
+<input class="form-control mb-2"
+type="number"
+step="0.01"
+name="amount"
+placeholder="Amount">
+
+<button class="btn btn-success">
+
+Save Receipt
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Customer</th>
+
+<th>Purpose</th>
+
+<th>Amount</th>
+
+</tr>
+
+{% for receipt in receipts %}
+
+<tr>
+
+<td>{{ receipt.customer }}</td>
+
+<td>{{ receipt.purpose }}</td>
+
+<td>{{ receipt.amount }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

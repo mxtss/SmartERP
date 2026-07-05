@@ -1,0 +1,69 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Group Management</h2>
+
+<form method="POST">
+
+<input
+class="form-control mb-3"
+name="name"
+placeholder="Group Name"
+required>
+
+<select
+class="form-control mb-3"
+name="nature">
+
+<option>Assets</option>
+<option>Liabilities</option>
+<option>Income</option>
+<option>Expenses</option>
+
+</select>
+
+<button class="btn btn-success">
+Create Group
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+<th>Nature</th>
+<th>Action</th>
+
+</tr>
+
+{% for group in groups %}
+
+<tr>
+
+<td>{{ group.name }}</td>
+
+<td>{{ group.nature }}</td>
+
+<td>
+
+<a href="/delete_group/{{ group.id }}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

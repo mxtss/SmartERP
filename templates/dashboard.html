@@ -1,0 +1,130 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="p-4 mb-4 bg-white rounded shadow-sm border">
+
+    <h1 class="display-5 fw-bold">
+        Welcome to SmartERP 
+    </h1>
+
+    <p class="lead text-muted">
+        Manage Customers, Suppliers, Inventory, Purchase, Sales and Reports
+        from one place.
+    </p>
+
+    <hr>
+
+    <p class="mb-0">
+        Use the menu on the left to navigate through different modules.
+    </p>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-3 mb-4">
+
+<div class="card text-bg-primary shadow h-100">
+
+<div class="card-body">
+
+<h6>Total Customers</h6>
+
+<h1>{{ customer_count }}</h1>
+
+<p class="mb-0">
+Registered Customers
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="card text-bg-success shadow h-100">
+
+<div class="card-body">
+
+<h6>Total Suppliers</h6>
+
+<h1>{{ supplier_count }}</h1>
+
+<p class="mb-0">
+Registered Suppliers
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="card text-bg-warning shadow h-100">
+
+<div class="card-body">
+
+<h6>Total Products</h6>
+
+<h1>{{ product_count }}</h1>
+
+<p class="mb-0">
+Available Products
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3 mb-4">
+
+<div class="card text-bg-danger shadow h-100">
+
+<div class="card-body">
+
+<h6>Total Sales</h6>
+
+<h1>{{ sale_count }}</h1>
+
+<p class="mb-0">
+Completed Sales
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="alert alert-info shadow-sm">
+
+<h5>SmartERP Features</h5>
+
+<ul class="mb-0">
+
+<li>Customer Management</li>
+
+<li>Supplier Management</li>
+
+<li>Inventory Management</li>
+
+<li>Purchase Management</li>
+
+<li>Sales Management</li>
+
+<li>Reports</li>
+
+</ul>
+
+</div>
+
+{% endblock %}

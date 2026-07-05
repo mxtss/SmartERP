@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Select Company</h2>
+
+<div class="row">
+
+{% for company in companies %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h4>{{ company.name }}</h4>
+
+<p>{{ company.state }}</p>
+
+<p>{{ company.financial_year }}</p>
+
+<a href="/dashboard" class="btn btn-primary">
+
+Open Company
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

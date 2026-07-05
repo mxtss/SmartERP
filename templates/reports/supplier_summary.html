@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Supplier Summary</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+
+<th>Phone</th>
+
+<th>Email</th>
+
+<th>Outstanding</th>
+
+</tr>
+
+{% for supplier in suppliers %}
+
+<tr>
+
+<td>{{ supplier.name }}</td>
+
+<td>{{ supplier.phone }}</td>
+
+<td>{{ supplier.email }}</td>
+
+<td>₹ {{ supplier.outstanding }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

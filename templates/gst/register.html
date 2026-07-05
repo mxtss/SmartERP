@@ -1,0 +1,37 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>GST Register</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Invoice</th>
+<th>Customer</th>
+<th>Taxable</th>
+<th>CGST</th>
+<th>SGST</th>
+<th>IGST</th>
+
+</tr>
+
+{% for record in records %}
+
+<tr>
+
+<td>{{ record.invoice }}</td>
+<td>{{ record.customer }}</td>
+<td>₹ {{ record.taxable }}</td>
+<td>₹ {{ record.cgst }}</td>
+<td>₹ {{ record.sgst }}</td>
+<td>₹ {{ record.igst }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

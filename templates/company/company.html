@@ -1,0 +1,82 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Company Management</h2>
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+<input type="text" name="name" class="form-control" placeholder="Company Name" required>
+</div>
+
+<div class="col-md-6 mb-3">
+<input type="text" name="gst" class="form-control" placeholder="GST Number">
+</div>
+
+<div class="col-md-6 mb-3">
+<input type="text" name="address" class="form-control" placeholder="Address">
+</div>
+
+<div class="col-md-6 mb-3">
+<input type="text" name="financial_year" class="form-control" placeholder="Financial Year">
+</div>
+
+<div class="col-md-6 mb-3">
+<input type="text" name="phone" class="form-control" placeholder="Phone">
+</div>
+
+<div class="col-md-6 mb-3">
+<input type="text" name="state" class="form-control" placeholder="State">
+</div>
+
+</div>
+
+<button class="btn btn-success">
+Save Company
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+<th>GST</th>
+<th>State</th>
+<th>Action</th>
+
+</tr>
+
+{% for company in companies %}
+
+<tr>
+
+<td>{{ company.name }}</td>
+
+<td>{{ company.gst }}</td>
+
+<td>{{ company.state }}</td>
+
+<td>
+
+<a href="/delete_company/{{ company.id }}" class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

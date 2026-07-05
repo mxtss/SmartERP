@@ -1,0 +1,68 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Stock Groups</h2>
+
+<form method="POST">
+
+<input
+class="form-control mb-3"
+name="name"
+placeholder="Stock Group Name"
+required>
+
+<input
+class="form-control mb-3"
+name="description"
+placeholder="Description">
+
+<button class="btn btn-success">
+
+Create Stock Group
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+
+<th>Description</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for group in groups %}
+
+<tr>
+
+<td>{{ group.name }}</td>
+
+<td>{{ group.description }}</td>
+
+<td>
+
+<a
+href="/delete_stock_group/{{ group.id }}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

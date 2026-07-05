@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Journal Voucher</h2>
+
+<form method="POST">
+
+<input class="form-control mb-2" name="debit" placeholder="Debit Ledger">
+
+<input class="form-control mb-2" name="credit" placeholder="Credit Ledger">
+
+<input class="form-control mb-2" type="number" step="0.01" name="amount" placeholder="Amount">
+
+<textarea class="form-control mb-3" name="narration" placeholder="Narration"></textarea>
+
+<button class="btn btn-success">
+
+Save Journal
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Debit</th>
+
+<th>Credit</th>
+
+<th>Amount</th>
+
+<th>Narration</th>
+
+</tr>
+
+{% for j in journals %}
+
+<tr>
+
+<td>{{ j.debit }}</td>
+
+<td>{{ j.credit }}</td>
+
+<td>{{ j.amount }}</td>
+
+<td>{{ j.narration }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

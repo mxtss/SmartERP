@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Stock Transfer</h2>
+
+<form method="POST">
+
+<select class="form-control mb-2" name="product">
+
+{% for product in products %}
+
+<option>{{ product.name }}</option>
+
+{% endfor %}
+
+</select>
+
+<input class="form-control mb-2"
+name="from_location"
+placeholder="From Location">
+
+<input class="form-control mb-2"
+name="to_location"
+placeholder="To Location">
+
+<input class="form-control mb-3"
+type="number"
+name="quantity"
+placeholder="Quantity">
+
+<button class="btn btn-success">
+
+Transfer Stock
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+
+<th>From</th>
+
+<th>To</th>
+
+<th>Quantity</th>
+
+</tr>
+
+{% for transfer in transfers %}
+
+<tr>
+
+<td>{{ transfer.product }}</td>
+
+<td>{{ transfer.from_location }}</td>
+
+<td>{{ transfer.to_location }}</td>
+
+<td>{{ transfer.quantity }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

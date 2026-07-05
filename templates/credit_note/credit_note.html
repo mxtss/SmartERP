@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Credit Note</h2>
+
+<form method="POST">
+
+<input class="form-control mb-2" name="customer" placeholder="Customer">
+
+<input class="form-control mb-2" name="product" placeholder="Product">
+
+<input class="form-control mb-2" name="quantity" placeholder="Quantity">
+
+<textarea class="form-control mb-3" name="reason" placeholder="Reason"></textarea>
+
+<button class="btn btn-success">
+
+Save Credit Note
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Customer</th>
+
+<th>Product</th>
+
+<th>Qty</th>
+
+<th>Reason</th>
+
+</tr>
+
+{% for n in notes %}
+
+<tr>
+
+<td>{{ n.customer }}</td>
+
+<td>{{ n.product }}</td>
+
+<td>{{ n.quantity }}</td>
+
+<td>{{ n.reason }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

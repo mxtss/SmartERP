@@ -1,0 +1,131 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Billing</h2>
+
+<form method="POST">
+
+<select class="form-control mb-2" name="invoice_type">
+
+<option>GST Invoice</option>
+
+<option>Proforma Invoice</option>
+
+<option>Estimate</option>
+
+<option>Quotation</option>
+
+</select>
+
+<select class="form-control mb-2" name="customer">
+
+{% for customer in customers %}
+
+<option>{{ customer.name }}</option>
+
+{% endfor %}
+
+</select>
+
+<select class="form-control mb-2" name="product">
+
+{% for product in products %}
+
+<option>{{ product.name }}</option>
+
+{% endfor %}
+
+</select>
+
+<input class="form-control mb-2"
+type="number"
+name="quantity"
+placeholder="Quantity">
+
+<input class="form-control mb-2"
+type="number"
+step="0.01"
+name="price"
+placeholder="Price">
+
+<input class="form-control mb-2"
+type="number"
+step="0.01"
+name="gst"
+placeholder="GST %">
+
+<button class="btn btn-success">
+
+Generate Invoice
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>No</th>
+
+<th>Type</th>
+
+<th>Customer</th>
+
+<th>Product</th>
+
+<th>Total</th>
+
+<th>Print</th>
+
+</tr>
+
+{% for invoice in invoices %}
+
+<tr>
+
+<td>{{ invoice.invoice_no }}</td>
+
+<td>{{ invoice.invoice_type }}</td>
+
+<td>{{ invoice.customer }}</td>
+
+<td>{{ invoice.product }}</td>
+
+<td>{{ invoice.total }}</td>
+
+<td>
+
+<a class="btn btn-primary btn-sm"
+href="/print_invoice/{{ invoice.id }}">
+
+Print
+
+</a>
+
+<a href="/invoice/pdf/{{ invoice.id }}"
+class="btn btn-danger btn-sm">
+
+PDF
+
+</a>
+
+<a href="/invoice/email/{{ invoice.id }}"
+class="btn btn-success btn-sm">
+
+Email
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

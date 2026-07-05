@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Banking Module</h2>
+
+<form method="POST">
+
+<input class="form-control mb-2" name="bank_name" placeholder="Bank Name">
+
+<input class="form-control mb-2" name="account_number" placeholder="Account Number">
+
+<input class="form-control mb-2" name="ifsc" placeholder="IFSC">
+
+<input class="form-control mb-2" name="balance" placeholder="Opening Balance">
+
+<button class="btn btn-success">
+
+Save
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Bank</th>
+
+<th>Account</th>
+
+<th>IFSC</th>
+
+<th>Balance</th>
+
+</tr>
+
+{% for bank in banks %}
+
+<tr>
+
+<td>{{ bank.bank_name }}</td>
+
+<td>{{ bank.account_number }}</td>
+
+<td>{{ bank.ifsc }}</td>
+
+<td>{{ bank.balance }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

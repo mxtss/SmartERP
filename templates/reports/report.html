@@ -1,0 +1,80 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Reports Dashboard</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="card bg-primary text-white">
+<div class="card-body">
+<h5>Total Customers</h5>
+<h2>{{ customer_count }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-success text-white">
+<div class="card-body">
+<h5>Total Suppliers</h5>
+<h2>{{ supplier_count }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-warning">
+<div class="card-body">
+<h5>Total Products</h5>
+<h2>{{ product_count }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card bg-danger text-white">
+<div class="card-body">
+<h5>Total Sales</h5>
+<h2>{{ sale_count }}</h2>
+</div>
+</div>
+</div>
+
+</div>
+
+<hr>
+
+<h3>Stock Summary</h3>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+<th>Category</th>
+<th>Available Stock</th>
+<th>Price</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.name }}</td>
+
+<td>{{ product.category }}</td>
+
+<td>{{ product.quantity }}</td>
+
+<td>₹ {{ product.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

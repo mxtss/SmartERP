@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Bank Reconciliation</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Bank</th>
+
+<th>Balance</th>
+
+</tr>
+
+{% for bank in banks %}
+
+<tr>
+
+<td>{{ bank.bank_name }}</td>
+
+<td>₹ {{ bank.balance }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

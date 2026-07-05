@@ -1,0 +1,98 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Ledger Management</h2>
+
+<form method="POST">
+
+<input
+class="form-control mb-2"
+name="name"
+placeholder="Ledger Name"
+required>
+
+<select
+class="form-control mb-2"
+name="group">
+
+<option>Assets</option>
+<option>Liabilities</option>
+<option>Income</option>
+<option>Expenses</option>
+
+</select>
+
+<input
+class="form-control mb-2"
+type="number"
+step="0.01"
+name="opening_balance"
+placeholder="Opening Balance">
+
+<select
+class="form-control mb-3"
+name="ledger_type">
+
+<option>Customer</option>
+<option>Supplier</option>
+<option>Cash</option>
+<option>Bank</option>
+<option>Expense</option>
+<option>Income</option>
+
+</select>
+
+<button class="btn btn-success">
+
+Create Ledger
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+<th>Group</th>
+<th>Opening Balance</th>
+<th>Type</th>
+<th>Action</th>
+
+</tr>
+
+{% for ledger in ledgers %}
+
+<tr>
+
+<td>{{ ledger.name }}</td>
+
+<td>{{ ledger.group }}</td>
+
+<td>{{ ledger.opening_balance }}</td>
+
+<td>{{ ledger.ledger_type }}</td>
+
+<td>
+
+<a
+href="/delete_ledger/{{ ledger.id }}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

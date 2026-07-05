@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>GST Tax Report</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Invoice</th>
+
+<th>Customer</th>
+
+<th>Total</th>
+
+<th>GST %</th>
+
+</tr>
+
+{% for invoice in invoices %}
+
+<tr>
+
+<td>{{ invoice.invoice_no }}</td>
+
+<td>{{ invoice.customer }}</td>
+
+<td>₹ {{ invoice.total }}</td>
+
+<td>{{ invoice.gst }}%</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

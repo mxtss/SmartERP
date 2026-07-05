@@ -1,0 +1,65 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Fund Transfer</h2>
+
+<form method="POST">
+
+<select class="form-control mb-2" name="from_bank">
+
+{% for bank in banks %}
+<option>{{ bank.bank_name }}</option>
+{% endfor %}
+
+</select>
+
+<select class="form-control mb-2" name="to_bank">
+
+{% for bank in banks %}
+<option>{{ bank.bank_name }}</option>
+{% endfor %}
+
+</select>
+
+<input class="form-control mb-3"
+type="number"
+step="0.01"
+name="amount"
+placeholder="Amount">
+
+<button class="btn btn-success">
+
+Transfer
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>From</th>
+<th>To</th>
+<th>Amount</th>
+
+</tr>
+
+{% for transfer in transfers %}
+
+<tr>
+
+<td>{{ transfer.from_bank }}</td>
+<td>{{ transfer.to_bank }}</td>
+<td>{{ transfer.amount }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

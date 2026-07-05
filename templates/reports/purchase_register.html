@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Purchase Register</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Supplier</th>
+
+<th>Product</th>
+
+<th>Quantity</th>
+
+<th>Price</th>
+
+</tr>
+
+{% for purchase in purchases %}
+
+<tr>
+
+<td>{{ purchase.supplier }}</td>
+
+<td>{{ purchase.product }}</td>
+
+<td>{{ purchase.quantity }}</td>
+
+<td>{{ purchase.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

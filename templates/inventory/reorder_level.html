@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Reorder Level Report</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+
+<th>Stock</th>
+
+<th>Reorder Level</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.name }}</td>
+
+<td>{{ product.quantity }}</td>
+
+<td>{{ product.reorder_level }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

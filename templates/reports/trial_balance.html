@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Trial Balance</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Debit</th>
+
+<th>Credit</th>
+
+</tr>
+
+<tr>
+
+<td>₹ {{ debit }}</td>
+
+<td>₹ {{ credit }}</td>
+
+</tr>
+
+</table>
+
+{% endblock %}

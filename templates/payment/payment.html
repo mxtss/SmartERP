@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Payment Voucher</h2>
+
+<form method="POST">
+
+<input class="form-control mb-2"
+name="ledger"
+placeholder="Paid To">
+
+<input class="form-control mb-2"
+name="purpose"
+placeholder="Purpose (Rent, Salary, Electricity...)">
+
+<input class="form-control mb-2"
+type="number"
+step="0.01"
+name="amount"
+placeholder="Amount">
+
+<button class="btn btn-success">
+Save Payment
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Paid To</th>
+<th>Purpose</th>
+<th>Amount</th>
+
+</tr>
+
+{% for payment in payments %}
+
+<tr>
+
+<td>{{ payment.ledger }}</td>
+
+<td>{{ payment.purpose }}</td>
+
+<td>{{ payment.amount }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

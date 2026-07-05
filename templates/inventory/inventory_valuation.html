@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Inventory Valuation</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+
+<th>Quantity</th>
+
+<th>Selling Price</th>
+
+<th>Total Value</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.name }}</td>
+
+<td>{{ product.quantity }}</td>
+
+<td>{{ product.price }}</td>
+
+<td>{{ product.quantity * product.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="alert alert-success">
+
+<h4>Total Inventory Value : ₹ {{ total_value }}</h4>
+
+</div>
+
+{% endblock %}

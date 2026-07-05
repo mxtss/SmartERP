@@ -1,0 +1,141 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Supplier Management</h2>
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<label>Name</label>
+
+<input
+class="form-control"
+name="name"
+required>
+
+</div>
+
+<div class="col-md-6">
+
+<label>Phone</label>
+
+<input
+class="form-control"
+name="phone">
+
+</div>
+
+</div>
+
+<div class="row mt-3">
+
+<div class="col-md-6">
+
+<label>Email</label>
+
+<input
+class="form-control"
+name="email">
+
+</div>
+
+<div class="col-md-6">
+
+<label>Address</label>
+
+<input
+class="form-control"
+name="address">
+
+<input
+class="form-control mb-2"
+type="number"
+step="0.01"
+name="outstanding"
+placeholder="Outstanding Dues">
+
+</div>
+
+</div>
+
+<button
+class="btn btn-primary mt-4">
+
+Add Supplier
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Phone</th>
+
+<th>Email</th>
+
+<th>Address</th>
+
+<th>Outstanding</th>
+
+</tr>
+
+{% for supplier in suppliers %}
+
+<tr>
+
+<td>{{ supplier.id }}</td>
+
+<td>{{ supplier.name }}</td>
+
+<td>{{ supplier.phone }}</td>
+
+<td>{{ supplier.email }}</td>
+
+<td>{{ supplier.address }}</td>
+
+<td>₹ {{ supplier.outstanding }}</td>
+
+<td>
+
+<a href="/supplier_purchase/{{ supplier.id }}"
+class="btn btn-info btn-sm">
+
+Purchase
+
+</a>
+
+<a href="/supplier_payment/{{ supplier.id }}"
+class="btn btn-success btn-sm">
+
+Payments
+
+</a>
+
+<a href="/supplier_dues/{{ supplier.id }}"
+class="btn btn-warning btn-sm">
+
+Dues
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

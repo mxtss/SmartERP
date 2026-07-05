@@ -1,0 +1,35 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>{{ supplier.name }} Purchase History</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+
+<th>Qty</th>
+
+<th>Price</th>
+
+</tr>
+
+{% for purchase in purchases %}
+
+<tr>
+
+<td>{{ purchase.product }}</td>
+
+<td>{{ purchase.quantity }}</td>
+
+<td>{{ purchase.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

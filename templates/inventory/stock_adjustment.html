@@ -1,0 +1,72 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Stock Adjustment</h2>
+
+<form method="POST">
+
+<select class="form-control mb-2" name="product">
+
+{% for product in products %}
+
+<option>{{ product.name }}</option>
+
+{% endfor %}
+
+</select>
+
+<input
+class="form-control mb-2"
+type="number"
+name="new_quantity"
+placeholder="New Quantity">
+
+<input
+class="form-control mb-3"
+name="reason"
+placeholder="Reason">
+
+<button class="btn btn-success">
+
+Adjust Stock
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+
+<th>Old Qty</th>
+
+<th>New Qty</th>
+
+<th>Reason</th>
+
+</tr>
+
+{% for adjustment in adjustments %}
+
+<tr>
+
+<td>{{ adjustment.product }}</td>
+
+<td>{{ adjustment.old_quantity }}</td>
+
+<td>{{ adjustment.new_quantity }}</td>
+
+<td>{{ adjustment.reason }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

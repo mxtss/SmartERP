@@ -1,0 +1,66 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Unit Management</h2>
+
+<form method="POST">
+
+<input
+class="form-control mb-3"
+name="name"
+placeholder="Unit Name"
+required>
+
+<input
+class="form-control mb-3"
+name="symbol"
+placeholder="Symbol (PCS, KG, BOX...)">
+
+<button class="btn btn-success">
+
+Create Unit
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Name</th>
+<th>Symbol</th>
+<th>Action</th>
+
+</tr>
+
+{% for unit in units %}
+
+<tr>
+
+<td>{{ unit.name }}</td>
+
+<td>{{ unit.symbol }}</td>
+
+<td>
+
+<a
+href="/delete_unit/{{ unit.id }}"
+class="btn btn-danger btn-sm">
+
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

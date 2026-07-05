@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Edit Customer</h2>
+
+<form method="POST">
+
+<input class="form-control mb-2"
+name="name"
+value="{{ customer.name }}">
+
+<input class="form-control mb-2"
+name="phone"
+value="{{ customer.phone }}">
+
+<input class="form-control mb-2"
+name="gst_number"
+value="{{ customer.gst_number }}">
+
+<input class="form-control mb-2"
+name="email"
+value="{{ customer.email }}">
+
+<input class="form-control mb-2"
+name="address"
+value="{{ customer.address }}">
+
+<input class="form-control mb-2"
+type="number"
+step="0.01"
+name="outstanding"
+value="{{ customer.outstanding }}">
+
+<button class="btn btn-primary">
+
+Update Customer
+
+</button>
+
+</form>
+
+{% endblock %}

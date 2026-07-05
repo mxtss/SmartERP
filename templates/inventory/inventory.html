@@ -1,0 +1,139 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Inventory Management</h2>
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-4">
+<label>Product Name</label>
+<input class="form-control" name="name" required>
+</div>
+
+<div class="col-md-4">
+<label>SKU</label>
+<input class="form-control" name="sku">
+</div>
+
+<div class="col-md-4">
+<label>HSN</label>
+<input class="form-control" name="hsn">
+</div>
+
+<div class="col-md-4">
+<label>Category</label>
+<input class="form-control" name="category">
+</div>
+
+<div class="col-md-4">
+<label>Stock Group</label>
+<input class="form-control" name="stock_group">
+</div>
+
+<div class="col-md-4">
+<label>Unit</label>
+<select name="unit" class="form-select" required>
+
+    <option value="">Select Unit</option>
+
+    {% for unit in units %}
+
+    <option value="{{ unit.name }}">
+        {{ unit.name }}
+    </option>
+
+    {% endfor %}
+
+</select>
+</div>
+
+<div class="col-md-4">
+<label>Purchase Price</label>
+<input type="number" step="0.01" class="form-control" name="purchase_price">
+</div>
+
+<div class="col-md-4">
+<label>Quantity</label>
+<input type="number" class="form-control" name="quantity">
+</div>
+
+</div>
+
+<div class="row mt-3">
+
+<div class="col-md-6">
+<label>Price</label>
+<input type="number" step="0.01" class="form-control" name="price">
+</div>
+
+<div class="col-md-6">
+<label>GST %</label>
+<input type="number" step="0.01" class="form-control" name="gst">
+</div>
+
+</div>
+
+<button class="btn btn-success mt-4">
+
+Add Product
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-striped">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Category</th>
+<th>Qty</th>
+<th>Price</th>
+<th>GST</th>
+<th>SKU</th>
+<th>HSN</th>
+<th>Group</th>
+<th>Unit</th>
+<th>Purchase Price</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.id }}</td>
+
+<td>{{ product.name }}</td>
+
+<td>{{ product.category }}</td>
+
+<td>{{ product.quantity }}</td>
+
+<td>₹ {{ product.price }}</td>
+
+<td>{{ product.gst }}%</td>
+
+<td>{{ product.sku }}</td>
+
+<td>{{ product.hsn }}</td>
+
+<td>{{ product.stock_group }}</td>
+
+<td>{{ product.unit }}</td>
+
+<td>₹ {{ product.purchase_price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

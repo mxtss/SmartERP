@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Monthly Sales Report</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Customer</th>
+
+<th>Product</th>
+
+<th>Quantity</th>
+
+<th>Price</th>
+
+</tr>
+
+{% for sale in sales %}
+
+<tr>
+
+<td>{{ sale.customer }}</td>
+
+<td>{{ sale.product }}</td>
+
+<td>{{ sale.quantity }}</td>
+
+<td>{{ sale.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

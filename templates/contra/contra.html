@@ -1,0 +1,61 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Contra Voucher</h2>
+
+<form method="POST">
+
+<input class="form-control mb-2"
+name="from_account"
+placeholder="From Account">
+
+<input class="form-control mb-2"
+name="to_account"
+placeholder="To Account">
+
+<input class="form-control mb-2"
+type="number"
+step="0.01"
+name="amount"
+placeholder="Amount">
+
+<button class="btn btn-success">
+
+Save Voucher
+
+</button>
+
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>From</th>
+
+<th>To</th>
+
+<th>Amount</th>
+
+</tr>
+
+{% for c in vouchers %}
+
+<tr>
+
+<td>{{ c.from_account }}</td>
+
+<td>{{ c.to_account }}</td>
+
+<td>{{ c.amount }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

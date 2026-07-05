@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>Low Stock Report</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+
+<th>Stock</th>
+
+</tr>
+
+{% for product in products %}
+
+<tr>
+
+<td>{{ product.name }}</td>
+
+<td>{{ product.quantity }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>{{ supplier.name }} Payment History</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+
+<th>Qty</th>
+
+<th>Amount</th>
+
+</tr>
+
+{% for purchase in purchases %}
+
+<tr>
+
+<td>{{ purchase.product }}</td>
+
+<td>{{ purchase.quantity }}</td>
+
+<td>{{ purchase.price * purchase.quantity }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="alert alert-success">
+
+<h4>Total Payments : ₹ {{ total }}</h4>
+
+</div>
+
+{% endblock %}

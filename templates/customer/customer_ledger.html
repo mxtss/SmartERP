@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<h2>{{ customer.name }} Ledger</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Product</th>
+
+<th>Qty</th>
+
+<th>Amount</th>
+
+</tr>
+
+{% for sale in sales %}
+
+<tr>
+
+<td>{{ sale.product }}</td>
+
+<td>{{ sale.quantity }}</td>
+
+<td>{{ sale.price * sale.quantity }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="alert alert-primary">
+
+<h4>Total Sales : ₹ {{ total }}</h4>
+
+</div>
+
+{% endblock %}
